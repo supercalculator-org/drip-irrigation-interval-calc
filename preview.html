@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.09 Days or 8.47 Days? Drip Irrigation Interval Swings 92.6× Across 4 Extreme Cases — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Agriculture &amp; Food</span><span class="chip dark">AG-02</span><span class="chip dark">trend</span>
+<h1>0.09 Days or 8.47 Days? Drip Irrigation Interval Swings 92.6× Across 4 Extreme Cases</h1>
+<div class="sub">Move only field capacity and reference evapotranspiration, and the same FAO-56 formula returns 0.091463 to 8.470588 days — yet the agronomically usable band is just 5.23 to 8.47 days.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (day)</h2><div class="card"><div class="bars">
+<div class="bar hl" style="height:4px"><span>0.091463</span></div>
+<div class="bar" style="height:86px"><span>5.232558</span></div>
+<div class="bar" style="height:132px"><span>8.013423</span></div>
+<div class="bar" style="height:140px"><span>8.470588</span></div>
+</div><div class="xlab">
+<div>下限边界</div>
+<div>常规基准</div>
+<div>上限边界</div>
+<div>越界压力测试</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/drip-irrigation-interval-extreme-stress-test-4-cases" target="_blank" rel="noopener">https://www.supercalculator.top/insights/drip-irrigation-interval-extreme-stress-test-4-cases</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/ag-02-008--ag-1125" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"ag-02-008--ag-1125":{"id":"AG-1125","title":"Drip Irrigation Interval Calculator","url":"https://www.supercalculator.top/calc/ag-02-008--ag-1125","inputs":[{"key":"et0","type":"number","def":5,"unit":"mm/day","units":["mm/day","in/day","mm/month"],"min":0,"max":20,"step":0.1,"options":null},{"key":"kc","type":"number","def":1,"unit":"empty","units":["empty"],"min":0.1,"max":2,"step":0.01,"options":null},{"key":"p_eff","type":"number","def":0,"unit":"mm/day","units":["mm/day","in/day"],"min":0,"max":50,"step":0.1,"options":null},{"key":"root_depth","type":"number","def":0.6,"unit":"m","units":["m","cm","mm","ft"],"min":0.05,"max":3,"step":0.01,"options":null},{"key":"fc","type":"number","def":30,"unit":"%","units":["%"],"min":5,"max":60,"step":0.1,"options":null},{"key":"wp","type":"number","def":12,"unit":"%","units":["%"],"min":1,"max":30,"step":0.1,"options":null},{"key":"mad","type":"number","def":0.5,"unit":"empty","units":["empty"],"min":0.1,"max":0.9,"step":0.01,"options":null},{"key":"efficiency","type":"number","def":0.9,"unit":"empty","units":["empty"],"min":0.5,"max":1,"step":0.01,"options":null}],"outputs":[{"key":"etc","unit":"mm/day","primary":false},{"key":"net_irrigation","unit":"mm/day","primary":false},{"key":"taw","unit":"mm","primary":false},{"key":"raw","unit":"mm","primary":false},{"key":"interval","unit":"day","primary":true},{"key":"gross_irrigation","unit":"mm/day","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Field Condition","inputs":{"et0":5,"kc":1,"p_eff":0,"root_depth":0.6,"fc":30,"wp":12,"mad":0.5,"efficiency":0.9},"units":{"et0":"mm/day","root_depth":"m"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"et0":12,"kc":1.4,"p_eff":0,"root_depth":0.25,"fc":25,"wp":12,"mad":0.5,"efficiency":0.9},"units":{"et0":"mm/day","root_depth":"m"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Warning Condition","inputs":{"et0":15,"kc":1.5,"p_eff":0,"root_depth":0.2,"fc":24,"wp":12,"mad":0.4,"efficiency":0.9},"units":{"et0":"mm/day","root_depth":"m"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Conversion","inputs":{"et0":0.2,"kc":1,"p_eff":0,"root_depth":2,"fc":30,"wp":12,"mad":0.5,"efficiency":0.9},"units":{"et0":"in/day","root_depth":"ft"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"et0":4.5,"kc":0.95,"p_eff":0.5,"root_depth":0.6,"fc":32,"wp":14,"mad":0.45,"efficiency":0.92},"units":{"et0":"mm/day","root_depth":"m"}}]},"stocking-density--ag-015":{"id":"AG-015","title":"Stocking Density & Carrying Capacity Calculator","url":"https://www.supercalculator.top/calc/stocking-density--ag-015","inputs":[{"key":"area","type":"number","def":1000,"unit":"m2","units":["m2","mu","ha","ft2"],"min":1,"max":10000000,"step":1,"options":null},{"key":"volume","type":"number","def":1500,"unit":"m3","units":["m3","L","gal"],"min":1,"max":10000000,"step":1,"options":null},{"key":"fish_count","type":"number","def":15000,"unit":"empty","units":["empty"],"min":1,"max":100000000,"step":1,"options":null},{"key":"avg_weight","type":"number","def":250,"unit":"g","units":["g","kg"],"min":0.1,"max":100000,"step":0.1,"options":null},{"key":"survival_rate","type":"number","def":90,"unit":"%","units":["%"],"min":1,"max":100,"step":0.1,"options":null},{"key":"system_type","type":"select","def":"pond","unit":"empty","units":["empty"],"min":0,"max":0,"step":0,"options":["pond","cage","ras"]},{"key":"do_supply","type":"number","def":0,"unit":"kg/d","units":["kg/d","g/d"],"min":0,"max":10000,"step":0.1,"options":null},{"key":"oxygen_consumption_rate","type":"number","def":0,"unit":"kg/kg/d","units":["kg/kg/d"],"min":0,"max":1,"step":0.001,"options":null}],"outputs":[{"key":"area_density","unit":"尾/m²","primary":true},{"key":"biomass_density","unit":"kg/m³","primary":true},{"key":"effective_count","unit":"尾","primary":false},{"key":"total_biomass_kg","unit":"kg","primary":false},{"key":"max_carrying_capacity","unit":"kg","primary":false},{"key":"area_density_ratio","unit":"-","primary":false},{"key":"biomass_density_ratio","unit":"-","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Field Condition","inputs":{"area":1000,"volume":1500,"fish_count":15000,"avg_weight":250,"survival_rate":90,"system_type":"pond","do_supply":0,"oxygen_consumption_rate":0},"units":{"area":"m2","volume":"m3","avg_weight":"g","survival_rate":"%","do_supply":"kg/d"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"area":1000,"volume":1500,"fish_count":26000,"avg_weight":300,"survival_rate":95,"system_type":"pond","do_supply":0,"oxygen_consumption_rate":0},"units":{"area":"m2","volume":"m3","avg_weight":"g","survival_rate":"%","do_supply":"kg/d"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Warning Condition","inputs":{"area":100,"volume":500,"fish_count":15000,"avg_weight":500,"survival_rate":95,"system_type":"cage","do_supply":0,"oxygen_consumption_rate":0},"units":{"area":"m2","volume":"m3","avg_weight":"g","survival_rate":"%","do_supply":"kg/d"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Conversion","inputs":{"area":10000,"volume":200000,"fish_count":10000,"avg_weight":0.3,"survival_rate":90,"system_type":"pond","do_supply":0,"oxygen_consumption_rate":0},"units":{"area":"ft2","volume":"gal","avg_weight":"kg","survival_rate":"%","do_supply":"kg/d"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"area":500,"volume":500,"fish_count":40000,"avg_weight":400,"survival_rate":95,"system_type":"ras","do_supply":50,"oxygen_consumption_rate":0.003},"units":{"area":"m2","volume":"m3","avg_weight":"g","survival_rate":"%","do_supply":"kg/d","oxygen_consumption_rate":"kg/kg/d"}}]}};
+const CALCS = {};
+CALCS["ag-02-008--ag-1125"] = (function () {
+function calculate(inputs, units) {
+  const u = units || {};
+  const get = (k, d) => {
+    const v = inputs ? inputs[k] : undefined;
+    if (v === undefined || v === null || v === '') return d;
+    const n = Number(v);
+    return isNaN(n) ? d : n;
+  };
+  const getUnit = (k, d) => (u && u[k]) ? u[k] : d;
+  const mmPerInch = 25.4;
+  const mPerFt = 0.3048;
+  let et0 = get('et0', 5.0);
+  const et0Unit = getUnit('et0', 'mm/day');
+  if (et0Unit === 'in/day') et0 = et0 * mmPerInch;
+  else if (et0Unit === 'mm/month') et0 = et0 / 30.0;
+  let kc = get('kc', 1.0);
+  let pEff = get('p_eff', 0.0);
+  const pEffUnit = getUnit('p_eff', 'mm/day');
+  if (pEffUnit === 'in/day') pEff = pEff * mmPerInch;
+  let rootDepth = get('root_depth', 0.6);
+  const rdUnit = getUnit('root_depth', 'm');
+  if (rdUnit === 'cm') rootDepth = rootDepth / 100.0;
+  else if (rdUnit === 'mm') rootDepth = rootDepth / 1000.0;
+  else if (rdUnit === 'ft') rootDepth = rootDepth * mPerFt;
+  let fc = get('fc', 30.0);
+  let wp = get('wp', 12.0);
+  let mad = get('mad', 0.5);
+  let eff = get('efficiency', 0.9);
+  if (et0 < 0) et0 = 0;
+  if (kc < 0) kc = 0;
+  if (pEff < 0) pEff = 0;
+  if (rootDepth <= 0) rootDepth = 0.001;
+  if (fc <= wp) fc = wp + 0.1;
+  if (mad <= 0) mad = 0.01;
+  if (mad > 1) mad = 1;
+  if (eff <= 0) eff = 0.01;
+  if (eff > 1) eff = 1;
+  const steps = [];
+  let stepNo = 1;
+  const etc = kc * et0;
+  steps.push({ step_no: stepNo++, key: 'etc', formula: 'ET_c = K_c × ET_0', substituted: 'ET_c = ' + kc.toFixed(4) + ' × ' + et0.toFixed(4), value: etc, unit: 'mm/day' });
+  const netIrr = Math.max(0, etc - pEff);
+  steps.push({ step_no: stepNo++, key: 'net_irrigation', formula: 'I_net = max(0, ET_c - P_eff)', substituted: 'I_net = max(0, ' + etc.toFixed(4) + ' - ' + pEff.toFixed(4) + ')', value: netIrr, unit: 'mm/day' });
+  const taw = (fc - wp) / 100.0 * rootDepth * 1000.0;
+  steps.push({ step_no: stepNo++, key: 'taw', formula: 'TAW = (θ_FC - θ_WP) × Z_r × 1000', substituted: 'TAW = (' + fc.toFixed(2) + ' - ' + wp.toFixed(2) + ')/100 × ' + rootDepth.toFixed(4) + ' × 1000', value: taw, unit: 'mm' });
+  const raw = mad * taw;
+  steps.push({ step_no: stepNo++, key: 'raw', formula: 'RAW = MAD × TAW', substituted: 'RAW = ' + mad.toFixed(4) + ' × ' + taw.toFixed(4), value: raw, unit: 'mm' });
+  let interval;
+  if (netIrr > 1e-9) interval = raw / netIrr;
+  else interval = 999.0;
+  steps.push({ step_no: stepNo++, key: 'interval', formula: 'T = RAW / I_net', substituted: 'T = ' + raw.toFixed(4) + ' / ' + netIrr.toFixed(4), value: interval, unit: 'day' });
+  const grossIrr = netIrr / eff;
+  steps.push({ step_no: stepNo++, key: 'gross_irrigation', formula: 'I_gross = I_net / η', substituted: 'I_gross = ' + netIrr.toFixed(4) + ' / ' + eff.toFixed(4), value: grossIrr, unit: 'mm/day' });
+  let status = 'safe';
+  let triggered = -1;
+  if (interval < 0.5 || interval > 30) { status = 'critical'; triggered = 2; }
+  else if (interval < 1.0 || interval > 15) { status = 'warning'; triggered = 1; }
+  else { status = 'safe'; triggered = 0; }
+  return { outputs: { etc: etc, net_irrigation: netIrr, taw: taw, raw: raw, interval: interval, gross_irrigation: grossIrr }, steps: steps, status: status, triggered_threshold_index: triggered };
+}
+return { calculate };
+})();
+
+CALCS["stocking-density--ag-015"] = (function () {
+function calculate(inputs, units) {
+  const steps = [];
+  const area = inputs.area || 0;
+  const volume = inputs.volume || 0;
+  const fish_count = inputs.fish_count || 0;
+  const avg_weight = inputs.avg_weight || 0;
+  const survival_rate = inputs.survival_rate !== undefined ? inputs.survival_rate : 100;
+  const system_type = inputs.system_type || 'pond';
+  const do_supply = inputs.do_supply || 0;
+  const oxygen_consumption_rate = inputs.oxygen_consumption_rate || 0;
+
+  const area_unit = (units && units.area) || 'm2';
+  const volume_unit = (units && units.volume) || 'm3';
+  const weight_unit = (units && units.avg_weight) || 'g';
+  const do_unit = (units && units.do_supply) || 'kg/d';
+
+  const area_factors = { 'm2': 1.0, 'mu': 666.667, 'ha': 10000.0, 'ft2': 0.092903 };
+  const volume_factors = { 'm3': 1.0, 'L': 0.001, 'gal': 0.00378541 };
+  const weight_factors = { 'g': 1.0, 'kg': 1000.0 };
+  const do_factors = { 'kg/d': 1.0, 'g/d': 0.001 };
+
+  const area_si = area * (area_factors[area_unit] || 1.0);
+  const volume_si = volume * (volume_factors[volume_unit] || 1.0);
+  const weight_si_g = avg_weight * (weight_factors[weight_unit] || 1.0);
+  const do_si = do_supply * (do_factors[do_unit] || 1.0);
+
+  steps.push({ step_no: 1, key: 'unit_normalization', formula: 'SI = raw x factor', substituted: 'area=' + area + area_unit + ', vol=' + volume + volume_unit + ', wt=' + avg_weight + weight_unit, value: 0, unit: '-' });
+
+  if (area_si <= 0 && volume_si <= 0) {
+    return { outputs: { area_density: 0, biomass_density: 0, effective_count: 0, total_biomass_kg: 0, max_carrying_capacity: 0, area_density_ratio: 0, biomass_density_ratio: 0 }, steps: steps, status: 'critical', triggered_threshold_index: 2 };
+  }
+
+  const effective_count = fish_count * (survival_rate / 100.0);
+  steps.push({ step_no: 2, key: 'effective_count', formula: 'N_eff = N x survival_rate / 100', substituted: fish_count + ' x ' + survival_rate + ' / 100', value: effective_count, unit: '尾' });
+
+  const area_density = area_si > 0 ? effective_count / area_si : 0;
+  steps.push({ step_no: 3, key: 'area_density', formula: 'D_area = N_eff / A', substituted: effective_count + ' / ' + area_si, value: area_density, unit: '尾/m2' });
+
+  const total_biomass_kg = effective_count * weight_si_g / 1000.0;
+  const biomass_density = volume_si > 0 ? total_biomass_kg / volume_si : 0;
+  steps.push({ step_no: 4, key: 'biomass_density', formula: 'B = N_eff x W / V', substituted: effective_count + ' x ' + (weight_si_g / 1000) + ' / ' + volume_si, value: biomass_density, unit: 'kg/m3' });
+
+  const system_limits = {
+    'pond': { area_density_limit: 30, biomass_density_limit: 5 },
+    'cage': { area_density_limit: 100, biomass_density_limit: 20 },
+    'ras': { area_density_limit: 200, biomass_density_limit: 50 }
+  };
+  const limits = system_limits[system_type] || system_limits['pond'];
+
+  let max_carrying_capacity = 0;
+  if (do_si > 0 && oxygen_consumption_rate > 0) {
+    max_carrying_capacity = do_si / oxygen_consumption_rate;
+    steps.push({ step_no: 5, key: 'max_carrying_capacity', formula: 'B_max = DO_supply / OCR', substituted: do_si + ' / ' + oxygen_consumption_rate, value: max_carrying_capacity, unit: 'kg' });
+  }
+
+  const area_ratio = limits.area_density_limit > 0 ? area_density / limits.area_density_limit : 0;
+  const biomass_ratio = limits.biomass_density_limit > 0 ? biomass_density / limits.biomass_density_limit : 0;
+  const max_ratio = Math.max(area_ratio, biomass_ratio);
+
+  steps.push({ step_no: 6, key: 'threshold_check', formula: 'ratio = max(D_area/D_lim, B/B_lim)', substituted: 'max(' + area_ratio.toFixed(3) + ', ' + biomass_ratio.toFixed(3) + ')', value: max_ratio, unit: '-' });
+
+  let status = 'safe';
+  let triggered_threshold_index = 0;
+  if (max_ratio > 1.0) {
+    status = 'critical';
+    triggered_threshold_index = 2;
+  } else if (max_ratio > 0.8) {
+    status = 'warning';
+    triggered_threshold_index = 1;
+  }
+
+  return {
+    outputs: {
+      area_density: area_density,
+      biomass_density: biomass_density,
+      effective_count: effective_count,
+      total_biomass_kg: total_biomass_kg,
+      max_carrying_capacity: max_carrying_capacity,
+      area_density_ratio: area_ratio,
+      biomass_density_ratio: biomass_ratio
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: triggered_threshold_index
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

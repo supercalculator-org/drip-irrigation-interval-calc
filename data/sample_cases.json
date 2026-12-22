@@ -1,0 +1,663 @@
+{
+  "article_id": "TRD-00041",
+  "article_key": "drip-irrigation-interval-extreme-stress-test-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "AG",
+  "sub_category": "AG-02",
+  "report_url": "https://www.supercalculator.top/insights/drip-irrigation-interval-extreme-stress-test-4-cases",
+  "calculators": [
+    {
+      "id": "AG-1125",
+      "slug": "ag-02-008--ag-1125",
+      "url": "https://www.supercalculator.top/calc/ag-02-008--ag-1125",
+      "standard_ref": "AUTH-AG-FAO56",
+      "title_en": "Drip Irrigation Interval Calculator",
+      "title_zh": "滴灌系统 · 灌水周期计算器",
+      "source_file": "src/ag-02-008--ag-1125.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "et0",
+            "type": "number",
+            "default_value": 5,
+            "min": 0,
+            "max": 20,
+            "step": 0.1,
+            "default_unit": "mm/day",
+            "allowed_units": [
+              "mm/day",
+              "in/day",
+              "mm/month"
+            ],
+            "unit_factors_to_si": {
+              "mm/day": 1,
+              "in/day": 25.4,
+              "mm/month": 0.0333333333
+            }
+          },
+          {
+            "key": "kc",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.1,
+            "max": 2,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "p_eff",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 50,
+            "step": 0.1,
+            "default_unit": "mm/day",
+            "allowed_units": [
+              "mm/day",
+              "in/day"
+            ],
+            "unit_factors_to_si": {
+              "mm/day": 1,
+              "in/day": 25.4
+            }
+          },
+          {
+            "key": "root_depth",
+            "type": "number",
+            "default_value": 0.6,
+            "min": 0.05,
+            "max": 3,
+            "step": 0.01,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "fc",
+            "type": "number",
+            "default_value": 30,
+            "min": 5,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          },
+          {
+            "key": "wp",
+            "type": "number",
+            "default_value": 12,
+            "min": 1,
+            "max": 30,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          },
+          {
+            "key": "mad",
+            "type": "number",
+            "default_value": 0.5,
+            "min": 0.1,
+            "max": 0.9,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "efficiency",
+            "type": "number",
+            "default_value": 0.9,
+            "min": 0.5,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "etc",
+            "unit": "mm/day",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "net_irrigation",
+            "unit": "mm/day",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "taw",
+            "unit": "mm",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "raw",
+            "unit": "mm",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "interval",
+            "unit": "day",
+            "precision": 2,
+            "is_primary": true
+          },
+          {
+            "key": "gross_irrigation",
+            "unit": "mm/day",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规条件",
+          "name_zh_tw": "標準常規條件",
+          "name_en": "Standard Field Condition",
+          "name_ja": "標準的な通常条件",
+          "name_fr": "Condition standard sur site",
+          "name_es": "Condición estándar de campo",
+          "inputs": {
+            "et0": 5,
+            "kc": 1,
+            "p_eff": 0,
+            "root_depth": 0.6,
+            "fc": 30,
+            "wp": 12,
+            "mad": 0.5,
+            "efficiency": 0.9
+          },
+          "units": {
+            "et0": "mm/day",
+            "root_depth": "m"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界条件",
+          "name_zh_tw": "高負荷臨界條件",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de forte charge",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "et0": 12,
+            "kc": 1.4,
+            "p_eff": 0,
+            "root_depth": 0.25,
+            "fc": 25,
+            "wp": 12,
+            "mad": 0.5,
+            "efficiency": 0.9
+          },
+          "units": {
+            "et0": "mm/day",
+            "root_depth": "m"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限预警条件",
+          "name_zh_tw": "超限預警條件",
+          "name_en": "Over-Limit Warning Condition",
+          "name_ja": "基準超過・警告条件",
+          "name_fr": "Condition d'alerte de dépassement",
+          "name_es": "Condición de alerta por exceso",
+          "inputs": {
+            "et0": 15,
+            "kc": 1.5,
+            "p_eff": 0,
+            "root_depth": 0.2,
+            "fc": 24,
+            "wp": 12,
+            "mad": 0.4,
+            "efficiency": 0.9
+          },
+          "units": {
+            "et0": "mm/day",
+            "root_depth": "m"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算",
+          "name_zh_tw": "英制/混合單位換算",
+          "name_en": "Imperial / Mixed Units Conversion",
+          "name_ja": "ヤードポンド・混合単位換算",
+          "name_fr": "Conversion unités impériales / mixtes",
+          "name_es": "Conversión de unidades imperiales / mixtas",
+          "inputs": {
+            "et0": 0.2,
+            "kc": 1,
+            "p_eff": 0,
+            "root_depth": 2,
+            "fc": 30,
+            "wp": 12,
+            "mad": 0.5,
+            "efficiency": 0.9
+          },
+          "units": {
+            "et0": "in/day",
+            "root_depth": "ft"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核条件",
+          "name_zh_tw": "精密裕度校核條件",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "et0": 4.5,
+            "kc": 0.95,
+            "p_eff": 0.5,
+            "root_depth": 0.6,
+            "fc": 32,
+            "wp": 14,
+            "mad": 0.45,
+            "efficiency": 0.92
+          },
+          "units": {
+            "et0": "mm/day",
+            "root_depth": "m"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "AG-015",
+      "slug": "stocking-density--ag-015",
+      "url": "https://www.supercalculator.top/calc/stocking-density--ag-015",
+      "standard_ref": "REF-AG-LEGACY",
+      "title_en": "Stocking Density & Carrying Capacity Calculator",
+      "title_zh": "养殖密度与水体载鱼量计算器",
+      "source_file": "src/stocking-density--ag-015.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "area",
+            "type": "number",
+            "default_value": 1000,
+            "min": 1,
+            "max": 10000000,
+            "step": 1,
+            "default_unit": "m2",
+            "allowed_units": [
+              "m2",
+              "mu",
+              "ha",
+              "ft2"
+            ],
+            "unit_factors_to_si": {
+              "m2": 1,
+              "mu": 666.667,
+              "ha": 10000,
+              "ft2": 0.092903
+            }
+          },
+          {
+            "key": "volume",
+            "type": "number",
+            "default_value": 1500,
+            "min": 1,
+            "max": 10000000,
+            "step": 1,
+            "default_unit": "m3",
+            "allowed_units": [
+              "m3",
+              "L",
+              "gal"
+            ],
+            "unit_factors_to_si": {
+              "m3": 1,
+              "L": 0.001,
+              "gal": 0.00378541
+            }
+          },
+          {
+            "key": "fish_count",
+            "type": "number",
+            "default_value": 15000,
+            "min": 1,
+            "max": 100000000,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "avg_weight",
+            "type": "number",
+            "default_value": 250,
+            "min": 0.1,
+            "max": 100000,
+            "step": 0.1,
+            "default_unit": "g",
+            "allowed_units": [
+              "g",
+              "kg"
+            ],
+            "unit_factors_to_si": {
+              "g": 1,
+              "kg": 1000
+            }
+          },
+          {
+            "key": "survival_rate",
+            "type": "number",
+            "default_value": 90,
+            "min": 1,
+            "max": 100,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          },
+          {
+            "key": "system_type",
+            "type": "select",
+            "default_value": "pond",
+            "min": 0,
+            "max": 0,
+            "step": 0,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            },
+            "options": [
+              {
+                "value": "pond",
+                "label_zh": "池塘养殖",
+                "label_en": "Pond"
+              },
+              {
+                "value": "cage",
+                "label_zh": "网箱养殖",
+                "label_en": "Cage"
+              },
+              {
+                "value": "ras",
+                "label_zh": "循环水养殖",
+                "label_en": "RAS"
+              }
+            ]
+          },
+          {
+            "key": "do_supply",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 10000,
+            "step": 0.1,
+            "default_unit": "kg/d",
+            "allowed_units": [
+              "kg/d",
+              "g/d"
+            ],
+            "unit_factors_to_si": {
+              "kg/d": 1,
+              "g/d": 0.001
+            }
+          },
+          {
+            "key": "oxygen_consumption_rate",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 1,
+            "step": 0.001,
+            "default_unit": "kg/kg/d",
+            "allowed_units": [
+              "kg/kg/d"
+            ],
+            "unit_factors_to_si": {
+              "kg/kg/d": 1
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "area_density",
+            "unit": "尾/m²",
+            "precision": 2,
+            "is_primary": true
+          },
+          {
+            "key": "biomass_density",
+            "unit": "kg/m³",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "effective_count",
+            "unit": "尾",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "total_biomass_kg",
+            "unit": "kg",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "max_carrying_capacity",
+            "unit": "kg",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "area_density_ratio",
+            "unit": "-",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "biomass_density_ratio",
+            "unit": "-",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规条件",
+          "name_zh_tw": "標準常規條件",
+          "name_en": "Standard Field Condition",
+          "name_ja": "標準的な通常条件",
+          "name_fr": "Condition standard sur site",
+          "name_es": "Condición estándar de campo",
+          "inputs": {
+            "area": 1000,
+            "volume": 1500,
+            "fish_count": 15000,
+            "avg_weight": 250,
+            "survival_rate": 90,
+            "system_type": "pond",
+            "do_supply": 0,
+            "oxygen_consumption_rate": 0
+          },
+          "units": {
+            "area": "m2",
+            "volume": "m3",
+            "avg_weight": "g",
+            "survival_rate": "%",
+            "do_supply": "kg/d"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界条件",
+          "name_zh_tw": "高負荷臨界條件",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de forte charge",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "area": 1000,
+            "volume": 1500,
+            "fish_count": 26000,
+            "avg_weight": 300,
+            "survival_rate": 95,
+            "system_type": "pond",
+            "do_supply": 0,
+            "oxygen_consumption_rate": 0
+          },
+          "units": {
+            "area": "m2",
+            "volume": "m3",
+            "avg_weight": "g",
+            "survival_rate": "%",
+            "do_supply": "kg/d"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限预警条件",
+          "name_zh_tw": "超限預警條件",
+          "name_en": "Over-Limit Warning Condition",
+          "name_ja": "基準超過・警告条件",
+          "name_fr": "Condition d'alerte de dépassement",
+          "name_es": "Condición de alerta por exceso",
+          "inputs": {
+            "area": 100,
+            "volume": 500,
+            "fish_count": 15000,
+            "avg_weight": 500,
+            "survival_rate": 95,
+            "system_type": "cage",
+            "do_supply": 0,
+            "oxygen_consumption_rate": 0
+          },
+          "units": {
+            "area": "m2",
+            "volume": "m3",
+            "avg_weight": "g",
+            "survival_rate": "%",
+            "do_supply": "kg/d"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算",
+          "name_zh_tw": "英制/混合單位換算",
+          "name_en": "Imperial / Mixed Units Conversion",
+          "name_ja": "ヤードポンド・混合単位換算",
+          "name_fr": "Conversion unités impériales / mixtes",
+          "name_es": "Conversión de unidades imperiales / mixtas",
+          "inputs": {
+            "area": 10000,
+            "volume": 200000,
+            "fish_count": 10000,
+            "avg_weight": 0.3,
+            "survival_rate": 90,
+            "system_type": "pond",
+            "do_supply": 0,
+            "oxygen_consumption_rate": 0
+          },
+          "units": {
+            "area": "ft2",
+            "volume": "gal",
+            "avg_weight": "kg",
+            "survival_rate": "%",
+            "do_supply": "kg/d"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核条件",
+          "name_zh_tw": "精密裕度校核條件",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "area": 500,
+            "volume": 500,
+            "fish_count": 40000,
+            "avg_weight": 400,
+            "survival_rate": 95,
+            "system_type": "ras",
+            "do_supply": 50,
+            "oxygen_consumption_rate": 0.003
+          },
+          "units": {
+            "area": "m2",
+            "volume": "m3",
+            "avg_weight": "g",
+            "survival_rate": "%",
+            "do_supply": "kg/d",
+            "oxygen_consumption_rate": "kg/kg/d"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

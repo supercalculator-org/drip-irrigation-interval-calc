@@ -1,0 +1,21 @@
+{
+  "name": "0-09-days-or-8-47-drip-irrigation-interval-swings-92-6-across-4-extreme-cases",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0.09 Days or 8.47 Days? Drip Irrigation Interval Swings 92.6× Across 4 Extreme Cases — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Agriculture & Food",
+    "AG-02",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

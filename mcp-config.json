@@ -1,0 +1,359 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-00041",
+    "key": "drip-irrigation-interval-extreme-stress-test-4-cases",
+    "kind": "trend",
+    "domain": "AG",
+    "sub_category": "AG-02",
+    "report_url": "https://www.supercalculator.top/insights/drip-irrigation-interval-extreme-stress-test-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_ag_1125_ag_02_008_ag_1125",
+      "name_source": "generated from id + slug",
+      "calculator_id": "AG-1125",
+      "slug": "ag-02-008--ag-1125",
+      "site_url": "https://www.supercalculator.top/calc/ag-02-008--ag-1125",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "et0": {
+            "type": "number",
+            "description": "et0 (mm/day)",
+            "default": 5
+          },
+          "et0_unit": {
+            "type": "string",
+            "enum": [
+              "mm/day",
+              "in/day",
+              "mm/month"
+            ],
+            "default": "mm/day"
+          },
+          "kc": {
+            "type": "number",
+            "description": "kc (empty)",
+            "default": 1
+          },
+          "kc_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "p_eff": {
+            "type": "number",
+            "description": "p_eff (mm/day)",
+            "default": 0
+          },
+          "p_eff_unit": {
+            "type": "string",
+            "enum": [
+              "mm/day",
+              "in/day"
+            ],
+            "default": "mm/day"
+          },
+          "root_depth": {
+            "type": "number",
+            "description": "root_depth (m)",
+            "default": 0.6
+          },
+          "root_depth_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "fc": {
+            "type": "number",
+            "description": "fc (%)",
+            "default": 30
+          },
+          "fc_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "wp": {
+            "type": "number",
+            "description": "wp (%)",
+            "default": 12
+          },
+          "wp_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "mad": {
+            "type": "number",
+            "description": "mad (empty)",
+            "default": 0.5
+          },
+          "mad_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "efficiency": {
+            "type": "number",
+            "description": "efficiency (empty)",
+            "default": 0.9
+          },
+          "efficiency_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          }
+        },
+        "required": [
+          "et0",
+          "kc",
+          "p_eff",
+          "root_depth",
+          "fc",
+          "wp",
+          "mad",
+          "efficiency"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "etc": {
+            "type": "number",
+            "description": "etc (mm/day)"
+          },
+          "net_irrigation": {
+            "type": "number",
+            "description": "net_irrigation (mm/day)"
+          },
+          "taw": {
+            "type": "number",
+            "description": "taw (mm)"
+          },
+          "raw": {
+            "type": "number",
+            "description": "raw (mm)"
+          },
+          "interval": {
+            "type": "number",
+            "description": "interval (day)"
+          },
+          "gross_irrigation": {
+            "type": "number",
+            "description": "gross_irrigation (mm/day)"
+          }
+        }
+      },
+      "source": "src/ag-02-008--ag-1125.js"
+    },
+    {
+      "name": "calc_ag_015_stocking_density_ag_015",
+      "name_source": "generated from id + slug",
+      "calculator_id": "AG-015",
+      "slug": "stocking-density--ag-015",
+      "site_url": "https://www.supercalculator.top/calc/stocking-density--ag-015",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "number",
+            "description": "area (m2)",
+            "default": 1000
+          },
+          "area_unit": {
+            "type": "string",
+            "enum": [
+              "m2",
+              "mu",
+              "ha",
+              "ft2"
+            ],
+            "default": "m2"
+          },
+          "volume": {
+            "type": "number",
+            "description": "volume (m3)",
+            "default": 1500
+          },
+          "volume_unit": {
+            "type": "string",
+            "enum": [
+              "m3",
+              "L",
+              "gal"
+            ],
+            "default": "m3"
+          },
+          "fish_count": {
+            "type": "number",
+            "description": "fish_count (empty)",
+            "default": 15000
+          },
+          "fish_count_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "avg_weight": {
+            "type": "number",
+            "description": "avg_weight (g)",
+            "default": 250
+          },
+          "avg_weight_unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "kg"
+            ],
+            "default": "g"
+          },
+          "survival_rate": {
+            "type": "number",
+            "description": "survival_rate (%)",
+            "default": 90
+          },
+          "survival_rate_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "system_type": {
+            "type": "string",
+            "description": "system_type (empty)",
+            "enum": [
+              "pond",
+              "cage",
+              "ras"
+            ],
+            "default": "pond"
+          },
+          "system_type_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "do_supply": {
+            "type": "number",
+            "description": "do_supply (kg/d)",
+            "default": 0
+          },
+          "do_supply_unit": {
+            "type": "string",
+            "enum": [
+              "kg/d",
+              "g/d"
+            ],
+            "default": "kg/d"
+          },
+          "oxygen_consumption_rate": {
+            "type": "number",
+            "description": "oxygen_consumption_rate (kg/kg/d)",
+            "default": 0
+          },
+          "oxygen_consumption_rate_unit": {
+            "type": "string",
+            "enum": [
+              "kg/kg/d"
+            ],
+            "default": "kg/kg/d"
+          }
+        },
+        "required": [
+          "area",
+          "volume",
+          "fish_count",
+          "avg_weight",
+          "survival_rate",
+          "system_type",
+          "do_supply",
+          "oxygen_consumption_rate"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "area_density": {
+            "type": "number",
+            "description": "area_density (尾/m²)"
+          },
+          "biomass_density": {
+            "type": "number",
+            "description": "biomass_density (kg/m³)"
+          },
+          "effective_count": {
+            "type": "number",
+            "description": "effective_count (尾)"
+          },
+          "total_biomass_kg": {
+            "type": "number",
+            "description": "total_biomass_kg (kg)"
+          },
+          "max_carrying_capacity": {
+            "type": "number",
+            "description": "max_carrying_capacity (kg)"
+          },
+          "area_density_ratio": {
+            "type": "number",
+            "description": "area_density_ratio (-)"
+          },
+          "biomass_density_ratio": {
+            "type": "number",
+            "description": "biomass_density_ratio (-)"
+          }
+        }
+      },
+      "source": "src/stocking-density--ag-015.js"
+    }
+  ]
+}

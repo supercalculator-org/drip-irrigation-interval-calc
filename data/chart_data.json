@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-00041",
+  "article_key": "drip-irrigation-interval-extreme-stress-test-4-cases",
+  "title_en": "0.09 Days or 8.47 Days? Drip Irrigation Interval Swings 92.6× Across 4 Extreme Cases",
+  "source_report": "https://www.supercalculator.top/insights/drip-irrigation-interval-extreme-stress-test-4-cases",
+  "chart_type": "bar",
+  "unit": "day",
+  "labels": [
+    "下限边界",
+    "常规基准",
+    "上限边界",
+    "越界压力测试"
+  ],
+  "values": [
+    0.091463,
+    5.232558,
+    8.013423,
+    8.470588
+  ],
+  "highlight_index": 0
+}
